@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+ <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --secondary: #4ecdc4;
+            --accent: #ffe66d;
+            --dark: #2d3436;
+            --light: #f9f9f9;
+            --green: #55efc4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--primary);
+            color: white !important;
+            padding: 0.6rem 1.4rem;
+            border-radius: 25px;
+            transition: transform 0.2s, background 0.3s !important;
+        }
+
+        .nav-cta:hover {
+            background: #e05a2b !important;
+            transform: scale(1.05);
+            color: white !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff9f5 0%, #e8fffe 100%);
+            display: flex;
+            align-items: center;
+            padding: 6rem 2rem 2rem;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-text h1 .highlight {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            color: #636e72;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(255,107,53,0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255,107,53,0.45);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark);
+            padding: 0.9rem 2rem;
+            border: 2px solid var(--dark);
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark);
+            color: white;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-blob {
+            width: 420px;
+            height: 420px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10rem;
+            animation: morphBlob 6s ease-in-out infinite;
+            box-shadow: 0 20px 60px rgba(255,107,53,0.3);
+        }
+
+        @keyframes morphBlob {
+            0%, 100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+            33% { border-radius: 40% 60% 45% 55% / 60% 40% 55% 45%; }
+            66% { border-radius: 55% 45% 40% 60% / 45% 55% 60% 40%; }
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: white;
+            border-radius: 15px;
+            padding: 0.7rem 1rem;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            font-weight: 700;
+            font-size: 0.85rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .badge-1 { top: 10%; right: 5%; animation-delay: 0s; color: var(--primary); }
+        .badge-2 { bottom: 15%; left: 0%; animation-delay: 1s; color: var(--secondary); }
+        .badge-3 { top: 50%; right: 0%; animation-delay: 2s; color: #6c5ce7; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* STATS */
+        .stats {
+            background: var(--primary);
+            padding: 3rem 2rem;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+            gap: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: white;
+        }
+
+        .stat-item p {
+            color: rgba(255,255,255,0.85);
+            font-size: 1rem;
+            margin-top: 0.3rem;
+        }
+
+        /* MENU */
+        .menu {
+            padding: 5rem 2rem;
+            background: var(--light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: #fff0eb;
+            color: var(--primary);
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 800;
+        }
+
+        .section-header p {
+            color: #636e72;
+            margin-top: 0.7rem;
+            font-size: 1.05rem;
+        }
+
+        .menu-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.13);
+        }
+
+        .card-header {
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            min-height: 150px;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.4rem;
+        }
+
+        .card-body h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-body p {
+            color: #636e72;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .add-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .add-btn:hover {
+            transform: scale(1.1);
+            background: #e05a2b;
+        }
+
+        /* COLOR VARIANTS */
+        .pink-bg { background: linear-gradient(135deg, #ffeef8, #ffd6f0); }
+        .green-bg { background: linear-gradient(135deg, #e8fff5, #c3fce3); }
+        .yellow-bg { background: linear-gradient(135deg, #fffde8, #fff2b2); }
+        .blue-bg { background: linear-gradient(135deg, #e8f4ff, #c3e0ff); }
+        .purple-bg { background: linear-gradient(135deg, #f3e8ff, #e0c3ff); }
+        .orange-bg { background: linear-gradient(135deg, #fff0e8, #ffd9c0); }
+
+        /* HOW IT WORKS */
+        .how-it-works {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .steps-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .step {
+            padding: 2rem 1.5rem;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.2rem;
+            box-shadow: 0 5px 20px rgba(255,107,53,0.3);
+        }
+
+        .step h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        .step p {
+            color: #636e72;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #fff9f5, #e8fffe);
+        }
+
+        .testimonials-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-card p {
+            color: #636e72;
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .reviewer-info strong {
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .reviewer-info span {
+            font-size: 0.8rem;
+            color: #b2bec3;
+        }
+
+        /* CTA BANNER */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--primary), #e05a2b);
+            padding: 5rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-banner h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .cta-banner p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: #b2bec3;
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand .logo {
+            font-size: 1.6rem;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        footer h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        footer ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        footer ul a {
+            color: #b2bec3;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        footer ul a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #3d3d3d;
+            font-size: 0.85rem;
+        }
+
+        /* MOBILE */
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .btn-group {
+                justify-content: center;
+            }
+
+            .hero-blob {
+                width: 280px;
+                height: 280px;
+                font-size: 7rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .badge-1, .badge-2, .badge-3 {
+                display: none;
+            }
+        }
+    </style>
+<body><!-- NAV -->
+<nav>
+    <a href="#" class="logo">Blend<span>Up</span></a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#" class="nav-cta">Order Now</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>Fuel Your Day with <span class="highlight">Fresh Smoothies</span> 🌿</h1>
+            <p>Made with 100% real fruit, no added sugars, and packed with vitamins. Delivered fresh to your door or ready to grab in-store.</p>
+            <div class="btn-group">
+                <a href="#menu" class="btn-primary">Explore Menu</a>
+                <a href="#how" class="btn-secondary">How It Works</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-blob">🥤</div>
+            <div class="floating-badge badge-1">🍓 100% Real Fruit</div>
+            <div class="floating-badge badge-2">💚 No Added Sugar</div>
+            <div class="floating-badge badge-3">⚡ Energy Boost</div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <h3>50+</h3>
+            <p>Smoothie Flavors</p>
+        </div>
+        <div class="stat-item">
+            <h3>20K+</h3>
+            <p>Happy Customers</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>Natural Ingredients</p>
+        </div>
+    </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+    <div class="section-header">
+        <div class="section-tag">Our Menu</div>
+        <h2>Pick Your Perfect Blend</h2>
+        <p>Fresh, delicious, and made just for you.</p>
+    </div>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <div class="card-header pink-bg">🍓</div>
+            <div class="card-body">
+                <div class="card-tag" style="color:#e84393">Berry Blast</div>
+                <h3>Strawberry Dream</h3>
+                <p>Strawberry, raspberry, banana, Greek yogurt & a hint of vanilla.</p>
+                <div class="card-footer">
+                    <span class="price">$7.99</span>
+                    <button class="add-btn">+</button>
+                </div>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="card-header green-bg">🥝</div>
+            <div class="card-body">
+                <div class="card-tag" style="color:#00b894">Green Power</div>
+                <h3>Tropical Green</h3>
+                <p>Kiwi, spinach, mango, coconut water & chia seeds.</p>
+                <div class="card-footer">
+                    <span class="price">$8.49</span>
+                    <button class="add-btn">+</button>
+                </div>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="card-header yellow-bg">🍌</div>
+            <div class="card-body">
+                <div class="card-tag" style="color:#fdcb6e">Tropical Vibes</div>
+                <h3>Mango Sunrise</h3>
+                <p>Mango, pineapple, banana, orange juice & turmeric.</p>
+                <div class="card-footer">
+                    <span class="price">$7.49</span>
+                    <button class="add-btn">+</button>
+                </div>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="card-header blue-bg">🫐</div>
+            <div class="card-body">
+                <div class="card-tag" style="color:#0984e3">Antioxidant</div>
+                <h3>Blueberry Bliss</h3>
+                <p>Blueberries, acai, almond milk, honey & flaxseed.</p>
+                <div class="card-footer">
+                    <span class="price">$8.99</span>
+                    <button class="add-btn">+</button>
+                </div>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="card-header purple-bg">🍇</div>
+            <div class="card-body">
+                <div class="card-tag" style="color:#6c5ce7">Immunity Boost</div>
+                <h3>Purple Reign</h3>
+                <p>Grapes, pomegranate, beet, ginger & lemon.</p>
+                <div class="card-footer">
+                    <span class="price">$9.49</span>
+                    <button class="add-btn">+</button>
+                </div>
+            </div>
+        </div>
+        <div class="menu-card">
+            <div class="card-header orange-bg">🍑</div>
+            <div class="card-body">
+                <div class="card-tag" style="color:#e17055">Peach Perfect</div>
+                <h3>Peachy Keen</h3>
+                <p>Peach, apricot, orange, vanilla oat milk & cinnamon.</p>
+                <div class="card-footer">
+                    <span class="price">$7.99</span>
+                    <button class="add-btn">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how">
+    <div class="section-header">
+        <div class="section-tag">Process</div>
+        <h2>How It Works</h2>
+        <p>From farm to your cup in just a few simple steps.</p>
+    </div>
+    <div class="steps-grid">
+        <div class="step">
+            <div class="step-icon">🛒</div>
+            <h3>Choose Your Blend</h3>
+            <p>Browse our menu and pick your favorite smoothie or build your own custom blend.</p>
+        </div>
+        <div class="step">
+            <div class="step-icon">🥗</div>
+            <h3>Fresh Ingredients</h3>
+            <p>We source only the freshest, organic fruits and veggies for every order.</p>
+        </div>
+        <div class="step">
+            <div class="step-icon">⚙️</div>
+            <h3>Freshly Blended</h3>
+            <p>Your smoothie is blended fresh to order — never pre-made or frozen.</p>
+        </div>
+        <div class="step">
+            <div class="step-icon">🚀</div>
+            <h3>Enjoy!</h3>
+            <p>Pick it up in-store or get it delivered right to your door, ice cold and delicious.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+    <div class="section-header">
+        <div class="section-tag">Reviews</div>
+        <h2>What Our Customers Say</h2>
+        <p>Real people, real blends, real love.</p>
+    </div>
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"The Tropical Green is my go-to every morning. I feel so energized and it actually tastes amazing — not like 'healthy food' at all!"</p>
+            <div class="reviewer">
+                <div class="avatar" style="background: linear-gradient(135deg, #ff6b35, #ffa07a);">S</div>
+                <div class="reviewer-info">
+                    <strong>Sarah M.</strong>
+                    <span>Loyal Customer</span>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"I've tried dozens of smoothie places and BlendUp is genuinely the best. The Blueberry Bliss is absolutely perfect after a workout."</p>
+            <div class="reviewer">
+                <div class="avatar" style="background: linear-gradient(135deg, #4ecdc4, #44a08d);">J</div>
+                <div class="reviewer-info">
+                    <strong>James R.</strong>
+                    <span>Fitness Enthusiast</span>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Fast delivery, fresh ingredients, and insanely good flavors. The Mango Sunrise made my entire week. Highly recommend BlendUp!"</p>
+            <div class="reviewer">
+                <div class="avatar" style="background: linear-gradient(135deg, #a29bfe, #6c5ce7);">A</div>
+                <div class="reviewer-info">
+                    <strong>Aisha K.</strong>
+                    <span>Health Blogger</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+    <h2>Ready for Your First Sip? 🥤</h2>
+    <p>Order now and get 20% off your first blend with code <strong>BLEND20</strong></p>
+    <a href="#menu" class="btn-white">Order Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="#" class="logo">Blend<span>Up</span></a>
+            <p>Fresh, delicious smoothies made with 100% real ingredients. Fuel your body the right way.</p>
+        </div>
+        <div>
+            <h4>Menu</h4>
+            <ul>
+                <li><a href="#">Berry Blends</a></li>
+                <li><a href="#">Green Smoothies</a></li>
+                <li><a href="#">Tropical Mixes</a></li>
+                <li><a href="#">Custom Blends</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Delivery Info</a></li>
+                <li><a href="#">Nutrition Info</a></li>
+                <li><a href="#">Allergens</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 BlendUp. All rights reserved. Made with 🧡 and fresh fruit.</p>
+    </div>
+</footer>
+<script>
+    function toggleNav() {
+        document.getElementById('navLinks').classList.toggle('active');
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const href = a.getAttribute('href');
+            if (href === '#') return;
+            e.preventDefault();
+            document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('navLinks').classList.remove('active');
+        });
+    });
+
+    // Add to cart feedback
+    document.querySelectorAll('.add-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            this.textContent = '✓';
+            this.style.background = '#00b894';
+            setTimeout(() => {
+                this.textContent = '+';
+                this.style.background = '';
+            }, 1200);
+        });
+    });
+</script>
+
+
+</body>
+</html>
